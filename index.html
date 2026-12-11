@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduLearn — Online Course Learning & Assessment Platform</title>
+  <script
+    src="https://www.paypal.com/sdk/js?client-id=Ab9lF9VcgF_rYgkABNqcfVyjIBwx_D5FwglpL7uyW3W3oz2RBNdGFmkZCryBbbEz4hp_5NcLbx4VZ7rv&currency=USD&intent=capture"></script>
+
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/courses.css">
+  <link rel="stylesheet" href="css/learning.css">
+  <link rel="stylesheet" href="css/assessment.css">
+  <link rel="stylesheet" href="css/results.css">
+  <link rel="stylesheet" href="css/modals.css">
+</head>
+
+<body>
+
+  <!-- ================================================================
+     NAVBAR
+     ================================================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="logo">Edu<span>Learn</span></div>
+    <div class="nav-center" id="navLinks" style="display:none;">
+      <button class="nav-btn" onclick="showPage('courses')" id="navCourses">Courses</button>
+      <button class="nav-btn" onclick="showPage('learn')" id="navLearn">My Learning</button>
+      <button class="nav-btn" onclick="showPage('test')" id="navTest">Assessment</button>
+      <button class="nav-btn" onclick="showPage('result')" id="navResult">Results</button>
+    </div>
+    <div class="nav-user" id="navUser" style="display:none;">
+      <div class="avatar" id="navAvatar">A</div>
+      <span id="navUserName" style="font-size:13px;font-weight:500;"></span>
+      <button class="logout-btn" onclick="doLogout()">Logout</button>
+    </div>
+  </nav>
+
+  <!-- ================================================================
+     PAYMENT MODAL
+     ================================================================ -->
+  <div class="modal" id="paymentModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="modal-title">Complete Payment</div>
+        <button class="modal-close" onclick="closePaymentModal()">✕</button>
+      </div>
+      <div id="paymentContent"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+     HOME PAGE
+     ================================================================ -->
+  <div class="page active" id="page-home">
+    <div class="hero fade-up">
+      <div class="hero-badge">PBL Project — CSE 2025</div>
+      <h1>Online Course Learning &amp; <em>Assessment Platform</em></h1>
+      <p>A complete end-to-end platform to register, enroll, learn, get assessed with anti-cheating mechanisms, and earn
+        verified certificates.</p>
+      <div class="hero-flow">
+        <span class="flow-step">Register</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Enroll</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Learn</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Assignment</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Test</span><span class="flow-arrow">→</span>
+        <span class="flow-step">Certificate</span>
+      </div>
+    </div>
+    <div class="auth-grid fade-up">
+      <!-- LOGIN CARD -->
+      <div class="card">
+        <div class="card-title">Login</div>
+        <div class="card-sub">Access your account</div>
+        <div id="loginAlert"></div>
+        <div class="form-group">
+          <label class="form-label">Email address</label>
+          <input class="form-input" id="loginEmail" type="email" placeholder="you@example.com" value="ajay@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="loginPass" type="password" placeholder="••••••••" value="12345">
+        </div>
+        <button class="btn btn-primary btn-full" onclick="doLogin()">Login to Account</button>
+        <div class="divider">
+          <div class="divider-line"></div><span class="divider-text">demo credentials pre-filled</span>
+          <div class="divider-line"></div>
+        </div>
+      </div>
+      <!-- REGISTER CARD -->
+      <div class="card">
+        <div class="card-title">Create Account</div>
+        <div class="card-sub">Join EduLearn today</div>
+        <div id="regAlert"></div>
+        <div class="form-group">
+          <label class="form-label">Full name</label>
+          <input class="form-input" id="regName" type="text" placeholder="Ajay Kumar">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email address</label>
+          <input class="form-input" id="regEmail" type="email" placeholder="you@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="regPass" type="password" placeholder="Create a password">
+        </div>
+        <button class="btn btn-secondary btn-full" onclick="doRegister()">Create Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+     COURSES PAGE
+     ================================================================ -->
+  <div class="page" id="page-courses">
+    <div class="container">
+      <div class="section-header">
+        <h2>Courses</h2>
+        <p>Enroll in any course to start your learning journey</p>
+      </div>
+      <!-- Tabs for Browse vs My Courses -->
+      <div
+        style="display:flex; gap:12px; margin-bottom:24px; border-bottom:1px solid var(--border); padding-bottom:12px;">
+        <button class="course-tab active" id="browseCoursesTab" onclick="switchCourseTab('browse')"
+          style="padding:8px 16px; background:none; border:none; cursor:pointer; font-weight:600; color:var(--accent); border-bottom:2px solid var(--accent);">
+          Browse All Courses
+        </button>
+        <button class="course-tab" id="myCoursesTab" onclick="switchCourseTab('my')"
+          style="padding:8px 16px; background:none; border:none; cursor:pointer; font-weight:600; color:var(--text2);">
+          My Courses
+        </button>
+      </div>
+      <div class="course-grid" id="courseGrid"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+     LEARNING PAGE
+     ================================================================ -->
+  <div class="page" id="page-learn">
+    <div class="container">
+      <div class="section-header">
+        <h2>My Learning</h2>
+        <p>Track your progress and complete assignments</p>
+      </div>
+      <div id="learnContent"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+     ASSESSMENT PAGE
+     ================================================================ -->
+  <div class="page" id="page-test">
+    <div class="container">
+      <div id="testContent"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+     RESULTS PAGE
+     ================================================================ -->
+  <div class="page" id="page-result">
+    <div class="container">
+      <div id="resultContent"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+     JAVASCRIPT FILES (MODULAR)
+     ================================================================ -->
+
+  <!-- Data comes from backend API -->
+
+  <!-- Application Core -->
+  <script src="js/app.js"></script>
+
+  <!-- Authentication & Navigation -->
+  <script src="js/auth.js"></script>
+
+  <!-- Payment Gateway -->
+  <script src="js/payment.js"></script>
+
+  <!-- Courses Page -->
+  <script src="js/courses.js"></script>
+
+  <!-- Learning Page -->
+  <script src="js/learning.js"></script>
+
+  <!-- Assessment & Quizzes -->
+  <script src="js/quiz.js"></script>
+
+  <!-- Results & Certificates -->
+  <script src="js/results.js"></script>
+
+</body>
+
+</html>
