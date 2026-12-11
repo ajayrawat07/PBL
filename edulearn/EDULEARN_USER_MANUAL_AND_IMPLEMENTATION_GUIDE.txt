@@ -1,0 +1,284 @@
+================================================================================
+          EDULEARN — ONLINE COURSE LEARNING & ASSESSMENT PLATFORM
+     COMPREHENSIVE USER MANUAL, ROLE WORKFLOWS & PROJECT IMPLEMENTATION GUIDE
+================================================================================
+Generated Date: November 9, 2026
+Technology Stack: React 19, React Router v7, Vanilla CSS, Lucide Icons,
+                  Spring Boot 3.3.4, Java 17, Spring Security 6 (JWT),
+                  MongoDB (Spring Data MongoDB) & OpenPDF
+
+--------------------------------------------------------------------------------
+TABLE OF CONTENTS
+--------------------------------------------------------------------------------
+1. Platform Overview & URLs
+2. Demo Login Credentials
+3. Role-Based Workflow: Administrator (Admin)
+4. Role-Based Workflow: Faculty (Instructor) — Course & Test Creation
+5. Role-Based Workflow: Student — Taking Exams & Generating E-Certificates
+6. How E-Certificates Work & Verification
+7. Complete Project Implementation & Startup Guide
+8. MongoDB Database Collections & Structure
+9. Troubleshooting & FAQ
+
+================================================================================
+1. PLATFORM OVERVIEW & URLS
+================================================================================
+- Frontend Application URL:  http://localhost:5173
+- Backend REST API URL:     http://localhost:8088/api
+- Health Check Endpoint:    http://localhost:8088/api/health
+- MongoDB Database:         mongodb://localhost:27017/edulearn_db
+
+The platform features Role-Based Access Control (RBAC) with 3 roles:
+- STUDENT: Enrolls in courses, studies lessons, submits assignments, takes timed exams, and earns PDF e-certificates.
+- FACULTY: Creates courses, uploads multimedia lessons, creates assignments, designs exams, and grades submissions.
+- ADMIN: Oversees all courses, manages user accounts (activate/deactivate/roles), and monitors platform-wide telemetry.
+
+================================================================================
+2. DEMO LOGIN CREDENTIALS
+================================================================================
+You can use the convenient "Quick-Fill" buttons on the Login page (http://localhost:5173/login)
+or enter the following credentials manually:
+
++---------------+-------------------------+---------------+-----------------------------------------------+
+| ROLE          | EMAIL                   | PASSWORD      | PRE-SEEDED DATA                               |
++---------------+-------------------------+---------------+-----------------------------------------------+
+| Administrator | admin@edulearn.com      | Admin@123     | All courses, user activation & platform stats |
+| Faculty       | faculty@edulearn.com    | Faculty@123   | 2 courses created, lessons, assignments, exams|
+| Student       | student@edulearn.com    | Student@123   | Enrolled in Course 1 with active progress     |
++---------------+-------------------------+---------------+-----------------------------------------------+
+
+Note: Passwords are case-sensitive and hashed using BCrypt inside MongoDB.
+
+================================================================================
+3. ROLE-BASED WORKFLOW: ADMINISTRATOR (ADMIN)
+================================================================================
+1. LOGGING IN:
+   - Go to http://localhost:5173/login
+   - Click the "Admin" quick-fill button (or enter admin@edulearn.com / Admin@123)
+   - Click "Sign In"
+   - You will be redirected to the Admin Console at: http://localhost:5173/admin
+
+2. ADMIN DASHBOARD & TELEMETRY:
+   - View total registered students, active faculty members, published courses, and enrollments.
+   - Inspect platform revenue metrics and system activity graphs.
+
+3. USER MANAGEMENT:
+   - Click "User Management" in the sidebar (http://localhost:5173/admin/users)
+   - View all registered users across the platform.
+   - Actions available:
+     * Toggle User Status: Click "Active / Inactive" to immediately disable or enable any user account.
+     * Promote / Demote: Change user roles between STUDENT, FACULTY, and ADMIN.
+
+4. COURSE DIRECTORY & GOVERNANCE:
+   - Click "Course Directory" in the sidebar (http://localhost:5173/admin/courses)
+   - Inspect all published and draft courses submitted by faculty.
+   - Publish or unpublish courses with one click.
+
+================================================================================
+4. ROLE-BASED WORKFLOW: FACULTY (INSTRUCTOR)
+   Assigning Work, Creating Tests & Grading
+================================================================================
+1. LOGGING IN:
+   - Go to http://localhost:5173/login
+   - Click the "Faculty" quick-fill button (or enter faculty@edulearn.com / Faculty@123)
+   - Click "Sign In"
+   - You will be redirected to the Faculty Hub at: http://localhost:5173/faculty
+
+2. CREATING A NEW COURSE:
+   - Click "Create Course" in the sidebar (http://localhost:5173/faculty/courses/create)
+   - Fill in:
+     * Course Title (e.g., "Full-Stack Cloud Architecture")
+     * Category (e.g., "Web Development", "AI & ML", "Cloud Computing")
+     * Description & Learning Outcomes
+     * Thumbnail Image URL (supports Unsplash or local image links)
+   - Toggle "Publish Immediately" and click "Create Course".
+
+3. ADDING LESSONS / CURRICULUM:
+   - In "My Courses" (http://localhost:5173/faculty/courses), click "Manage Curriculum" on any course.
+   - Click "Add New Lesson":
+     * Set Lesson Title (e.g., "1. Introduction to NoSQL Databases")
+     * Content Type: VIDEO or READING_NOTES
+     * Video Embed URL (e.g., YouTube embed URL: https://www.youtube.com/embed/...)
+     * Detailed Lecture Markdown Notes
+     * Lesson Sequence / Order Index
+   - Save the lesson.
+
+4. CREATING AN ASSIGNMENT FOR ENROLLED STUDENTS:
+   - Go to "Submissions & Grading" (http://localhost:5173/faculty/assignments)
+   - Select your target course from the dropdown.
+   - Click "Create Assignment":
+     * Assignment Title (e.g., "Milestone Project 1: REST API Development")
+     * Due Date & Max Score (e.g., 100 Marks)
+     * Instructions & Submission Requirements
+   - Save. Any student enrolled in this course will now see this assignment on their dashboard.
+
+5. CREATING & ASSIGNING AN EXAMINATION / TEST:
+   - Click "Exams & Quizzes" in the sidebar (http://localhost:5173/faculty/exams)
+   - Select your course from the dropdown.
+   - Click "+ Create Examination":
+     * Exam Title (e.g., "Final Course Assessment Test")
+     * Description (e.g., "Comprehensive timed multiple-choice exam")
+     * Duration (in minutes, e.g., 30)
+     * Total Marks (e.g., 100)
+     * Toggle "Published" to true so enrolled students can take it.
+   - Adding Questions:
+     * For Question 1: Type the question text.
+     * Fill in 4 Options (e.g., Option A, Option B, Option C, Option D).
+     * Select the Radio Button for the Correct Answer.
+     * Set marks for the question (e.g., 25 marks).
+     * Click "+ Add Another Question" to add more questions.
+   - Click "Save Examination".
+   - The test is now officially assigned to all students enrolled in that course!
+
+6. GRADING STUDENT SUBMISSIONS:
+   - In "Submissions & Grading", click on any submitted student assignment.
+   - Review the student's submission text or uploaded URL.
+   - Enter Grade (e.g., 90/100) and instructor feedback.
+   - Click "Submit Grade". The student's dashboard updates immediately.
+
+================================================================================
+5. ROLE-BASED WORKFLOW: STUDENT
+   Enrolling, Taking Exams & Generating E-Certificates
+================================================================================
+1. LOGGING IN:
+   - Go to http://localhost:5173/login
+   - Click the "Student" quick-fill button (or enter student@edulearn.com / Student@123)
+   - Click "Sign In"
+   - You will be taken to the Student Portal at: http://localhost:5173/student
+
+2. ENROLLING IN A COURSE:
+   - Click "Browse Catalog" or go to the public Catalog (http://localhost:5173/courses)
+   - Click on any course to open its details page.
+   - Click the "Enroll in Course" button.
+   - The course is now added to your "My Courses" tab (http://localhost:5173/student/courses).
+
+3. STUDYING IN THE VIRTUAL CLASSROOM:
+   - In "My Courses", click "Go to Classroom" on your enrolled course.
+   - Watch the video lectures, read lecture notes, and click "Mark as Completed".
+   - Your learning progress bar dynamically recalculates.
+
+4. TAKING AN EXAMINATION / TEST:
+   - Click "Online Exams" in the student sidebar (http://localhost:5173/student/exams)
+   - You will see all examinations published for your enrolled courses.
+   - Each exam card displays: Course Title, Duration (e.g., 30 Mins), Question Count, and Total Marks.
+   - Click "Start Examination":
+     * You will enter the fullscreen, distraction-free Exam Taker room.
+     * The countdown timer runs in real-time (authoritative server clock).
+     * Select your answers for each multiple-choice question.
+     * Click "Submit Assessment" when finished.
+
+5. VIEWING RESULTS & DOWNLOADING E-CERTIFICATE:
+   - Upon submitting, you are redirected to the Detailed Results page:
+     * Overall Score & Percentage calculation.
+     * Question-by-question breakdown with correct answers highlighted.
+   - AUTOMATIC E-CERTIFICATE GENERATION:
+     * When you pass (Score >= 50%), an official EduLearn E-Certificate is automatically
+       generated and permanently stored in MongoDB!
+     * You will see the blue certificate banner:
+       "Official EduLearn E-Certificate — Certificate ID: EDU-XXXXXX — Honors Grade: A+"
+     * Click the button: "Download E-Certificate (PDF)"
+     * A vector PDF will be downloaded directly to your computer.
+
+6. ACCESSING YOUR EARNED CERTIFICATES ANYTIME:
+   - In the sidebar, click the new "E-Certificates" tab (http://localhost:5173/student/certificates)
+   - All past certificates you have earned are listed with their:
+     * Course Name, Exam Title, Certificate ID, Score, Grade, and Completion Date.
+   - Click "Download PDF Certificate" on any card to re-download your official PDF anytime!
+
+================================================================================
+6. HOW E-CERTIFICATES WORK & DESIGN SPECIFICATION
+================================================================================
+The E-Certificate PDF is generated using OpenPDF and saved into MongoDB:
+
+1. Visual Layout (Coursera-Inspired, EduLearn Branded):
+   - Background & Frame: Classic academic certificate with dark blue (#1E3A8A) & gold borders and corner square accents.
+   - Brand Header: Large bold royal blue "edulearn" logo + "CERTIFICATE OF COMPLETION".
+   - Recipient Details: "THIS IS TO CERTIFY THAT [Student Name] has successfully completed the online course and assessment for [Course Title]".
+   - Assessment Record: Details test name, score, percentage, and Honors classification (e.g. "Distinction (A+)", "First Class (A)").
+   - Right Ribbon & Stamp: Light-blue ribbon banner with "COURSE COMPLETION" and a circular verified badge stamp with "• EDULEARN • VERIFIED CREDENTIAL".
+   - Signatures: "EduLearn Board — Academic Director".
+   - Verification: Unique serial number (e.g., EDU-203479-2BA3) and completion date.
+
+2. MongoDB Database Persistence:
+   Collection: 'certificates'
+   Fields stored:
+     - certificateNumber: Unique string (e.g. EDU-203479-2BA3)
+     - studentId & studentName: Reference to the user document
+     - courseId & courseTitle: Course information
+     - examId & examTitle: Test details
+     - attemptId: Specific submission reference
+     - score, totalMarks, percentage, grade: Exam performance
+     - issuedAt: Timestamp of generation
+
+================================================================================
+7. COMPLETE PROJECT IMPLEMENTATION & STARTUP GUIDE
+================================================================================
+If you need to restart or run this project on any machine from scratch, follow these exact steps:
+
+PREREQUISITES:
+1. Java 17 LTS (JDK):
+   Installed at: C:\Users\jarau\AppData\Local\Java\jdk-17.0.13+11
+2. Apache Maven 3.9+:
+   Installed at: C:\Users\jarau\AppData\Local\Maven\apache-maven-3.9.16
+3. Node.js (v18+ / v20+ / v24+) & npm:
+   Installed on machine.
+4. MongoDB Server:
+   Running on localhost:27017 as Windows Service.
+
+STARTING THE BACKEND (SPRING BOOT):
+1. Open PowerShell and run:
+   $env:JAVA_HOME = "C:\Users\jarau\AppData\Local\Java\jdk-17.0.13+11"
+   $env:Path = "C:\Users\jarau\AppData\Local\Java\jdk-17.0.13+11\bin;C:\Users\jarau\AppData\Local\Maven\apache-maven-3.9.16\bin;" + $env:Path
+   cd "C:\Users\jarau\Downloads\pbl_code_extracted\pbl code\edulearn\edulearn-backend"
+   mvn spring-boot:run
+
+2. The server will start on http://localhost:8088
+   It connects automatically to mongodb://localhost:27017/edulearn_db and seeds default users and courses if empty.
+
+STARTING THE FRONTEND (REACT 19 + VITE):
+1. Open a second PowerShell window and run:
+   cd "C:\Users\jarau\Downloads\pbl_code_extracted\pbl code\edulearn\edulearn-frontend"
+   npm run dev
+
+2. The application will be live at http://localhost:5173
+
+================================================================================
+8. MONGODB DATABASE COLLECTIONS & STRUCTURE
+================================================================================
+Database Name: edulearn_db
+
+Key Collections:
+1. users: Stores credentials (BCrypt hashed), email, name, role (STUDENT, FACULTY, ADMIN), and active status.
+2. courses: Course metadata, category, instructor/facultyId, publish status.
+3. lessons: Curriculum topics, video URLs, markdown notes, order index.
+4. enrollments: Student-course mapping with duplicate guards.
+5. assignments: Faculty assignments with deadlines and max scores.
+6. assignment_submissions: Student submissions with files/text and faculty grades/feedback.
+7. exams: Faculty-authored multiple-choice exams, question options, correct answer indices, and timers.
+8. examAttempts: Student test submissions, answers map, calculated scores, and completion timestamps.
+9. progress: Dynamic student progress percentage based on completed lessons.
+10. certificates: Persisted e-certificate records with unique IDs, grades, and student scores.
+
+================================================================================
+9. TROUBLESHOOTING & FAQ
+================================================================================
+Q1: I forgot my login credentials or want a fresh start.
+A: Simply go to http://localhost:5173/login and click any of the 3 quick-fill buttons:
+   "Student", "Faculty", or "Admin" to automatically populate the form!
+
+Q2: How do I test the faculty test creation and student taking?
+A: 1. Sign in as Faculty (faculty@edulearn.com / Faculty@123).
+   2. Go to "Exams & Quizzes" -> Click "+ Create Examination".
+   3. Add your questions and click Save.
+   4. Sign out.
+   5. Sign in as Student (student@edulearn.com / Student@123).
+   6. Go to "Online Exams" -> Start the exam you created -> Submit.
+   7. Download the generated PDF certificate!
+
+Q3: Can an un-enrolled student take the test?
+A: No. EduLearn strictly enforces course enrollment. The student must first enroll in the course
+   before the examination becomes available in their dashboard.
+
+================================================================================
+                           END OF USER MANUAL & GUIDE
+================================================================================

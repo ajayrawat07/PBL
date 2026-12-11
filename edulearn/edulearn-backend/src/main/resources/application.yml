@@ -1,0 +1,27 @@
+server:
+  port: ${PORT:8089}
+
+spring:
+  application:
+    name: edulearn-backend
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://localhost:27017/edulearn_db}
+      auto-index-creation: true
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 15MB
+
+edulearn:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}
+
+logging:
+  level:
+    root: INFO
+    com.edulearn: DEBUG
+    org.springframework.data.mongodb.core.MongoTemplate: DEBUG
